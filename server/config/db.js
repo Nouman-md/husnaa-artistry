@@ -1,13 +1,12 @@
 const mongoose = require("mongoose");
+
 mongoose.set("strictQuery", true);
+
 async function connectDB() {
   const uri = process.env.MONGODB_URI;
 
   if (!uri) {
-    console.error(
-      "MONGODB_URI is missing. Copy server/.env.example to server/.env and fill it in."
-    );
-    process.exit(1);
+    throw new Error("MONGODB_URI environment variable is missing");
   }
 
   try {
@@ -15,7 +14,7 @@ async function connectDB() {
     console.log("MongoDB connected successfully.");
   } catch (err) {
     console.error("MongoDB connection failed:", err.message);
-    process.exit(1);
+    throw err;
   }
 }
 
